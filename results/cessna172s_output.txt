@@ -1,0 +1,74 @@
+
+============================================================
+CESSNA 172S SKYHAWK SP
+============================================================
+
+AERODYNAMICS
+  aspect ratio AR                   7.48
+  Oswald e  (Raymer Eq 12.48)      0.825
+  K = 1/(pi e AR)                 0.0515
+  CD0 (from POH cruise point)     0.0343
+  (L/D)max                         11.89
+  CLmax clean / TO / landing    1.54 / 1.66 / 1.88
+
+============================================================
+WEIGHT SIZING (POH mission)
+============================================================
+  W0 (takeoff gross)             2,095 lb
+    empty    We                  1,248 lb    59.6%
+    fuel     Wf                    278 lb    13.3%
+    crew + payload                 569 lb    27.2%
+  converged in 20 iterations
+
+  segment                      W start     W end    Wi/Wi-1    L/D
+  start, taxi, takeoff           2,095     2,088     0.9967       -
+  climb to 8500 ft               2,088     2,072     0.9924       -
+  cruise, 75% power              2,072     1,842     0.8889    7.30
+  45 min reserve                 1,842     1,826     0.9915   10.30
+  landing                        1,826     1,817     0.9950       -
+
+                                 model    actual    error
+  takeoff gross W0               2,095     2,550   -17.9%
+  empty weight We                1,248     1,663   -25.0%
+  fuel Wf                          278       318   -12.7%
+
+  variant: Raymer Table 3.2 fractions
+    W0 2,252 lb (-11.7%),  Wf 359 lb (+12.8%)
+
+  Raymer Table 3.1 at the real W0: We/W0 = 0.575  vs actual 0.652
+  fuel fraction Wf/W0: model 0.133  vs actual 0.125
+
+  variant: Table 3.1 slope, A refit to this aircraft (A = 2.676)
+    W0 2,513 lb (-1.4%),  Wf 301 lb (-5.4%)
+
+============================================================
+CONSTRAINT ANALYSIS (W_ref = 2,550 lb)
+============================================================
+
+  W/S limits (lb/ft^2)
+    Stall, flaps 30 (48 kt)                        14.66
+    Landing over 50 ft (1335 ft)                   17.25
+  design point (max W/S):   W/S  14.65  W/P  13.96  S  174.1 ft^2  P    183 hp  [Takeoff ground roll (960 ft)]
+  min power point:          W/S  14.54  W/P  14.09  S  175.4 ft^2  P    181 hp  [Cruise 124 kt, 8000 ft, 77% (CD0 calibration pt)]
+
+  real aircraft:            W/S  14.66  W/P  14.17  S  174.0 ft^2  P    180 hp
+
+  Power each requirement needs at the real W/S (real engine: 180 hp)
+    Takeoff ground roll (960 ft)                        183 hp     +1.5%
+    Rate of climb, SL (730 fpm)                         164 hp     -8.8%
+    Service ceiling (14,000 ft)                         165 hp     -8.1%
+    Max speed, SL (126 kt)                              172 hp     -4.2%
+    Cruise 124 kt, 8000 ft, 77% (CD0 calibration pt)    180 hp     -0.0%
+
+  W/S limits vs real W/S
+    Stall, flaps 30 (48 kt)                           14.66       +0.0%
+    Landing over 50 ft (1335 ft)                      17.25      +17.7%
+
+  matching plot written to results/cessna172s_matching_plot.png
+
+============================================================
+REGRESSION CHECK: Raymer Box 3.1
+============================================================
+  this code 56,547 lb   Raymer 56,702 lb   (-0.27%)
+  general solver 56,546.5 lb   Raymer Eq 3.4 solver 56,546.7 lb
+
